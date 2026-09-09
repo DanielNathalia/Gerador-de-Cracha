@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Crachá - Grupo Rio Vermelho</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: #eef2f5; display: flex; height: 100vh; overflow: hidden; }
+
+  /* PAINEL LATERAL */
+  .painel { width: 360px; background: #1e293b; color: #fff; padding: 24px; overflow-y: auto; flex-shrink: 0; box-shadow: 4px 0 10px rgba(0,0,0,0.1); }
+  .painel h2 { font-size: 18px; margin-bottom: 20px; color: #f8fafc; border-bottom: 2px solid #334155; padding-bottom: 8px; }
+  .grupo-input { margin-bottom: 14px; }
+  .grupo-input label { display: block; font-size: 11px; font-weight: 600; text-transform: capitalize; color: #94a3b8; margin-bottom: 4px; }
+  .grupo-input input[type="text"], .grupo-input input[type="date"] {
+    width: 100%; padding: 9px 12px; border: 1px solid #334155; background: #0f172a; color: #fff; border-radius: 6px; font-size: 13px; outline: none;
+  }
+  .grupo-input input:focus { border-color: #7a1013; }
+  
+  .checkbox-linha { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #cbd5e1; font-size: 13px; cursor: pointer; }
+  .checkbox-linha input { cursor: pointer; width: 16px; height: 16px; accent-color: #7a1013; }
+
+  .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; text-transform: uppercase; font-size: 12px; transition: 0.2s; margin-top: 8px; }
+  .btn-upload { background: #3b82f6; color: white; }
+  .btn-imprimir { background: #22c55e; color: white; margin-top: 16px; font-size: 14px; }
+  .btn:hover { opacity: 0.9; }
+
+  /* ÁREA DE VISUALIZAÇÃO */
+  .visualizacao { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; overflow-y: auto; background: #cbd5e1; }
+
+  .cracha-wrapper { transform: scale(1.5); transform-origin: center; display: flex; flex-direction: column; gap: 4px; margin: 50px 0; }
+
+  /* CRACHÁ */
+  .cracha { width: 85.6mm; height: 53.9mm; background: #ffffff; border-radius: 3mm; box-shadow: 0 5px 15px rgba(0,0,0,0.15); position: relative; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #94a3b8; }
+
+  /* DESIGN DA FRENTE */
+  .topo-bar { height: 6mm; background: #7a1013; width: 100%; flex-shrink: 0; }
+  .conteudo-frente { display: flex; padding: 3mm 4mm; gap: 4mm; flex: 1; }
+  
+  .coluna-foto { display: flex; flex-direction: column; align-items: center; width: 26mm; }
+  .foto-frame { width: 24mm; height: 30mm; border-radius: 2mm; border: 1.5pt solid #7a1013; overflow: hidden; background: #f1f5f9; }
+  .foto-frame img { width: 100%; height: 100%; object-fit: cover; }
+  
+  .coluna-dados { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .header-logo { height: 7mm; display: flex; align-items: center; justify-content: flex-end; margin-bottom: 1mm; }
+  .header-logo img { max-height: 100%; max-width: 45mm; object-fit: contain; }
+
+  .nome-funcionario { font-size: 9pt; font-weight: 800; color: #1e293b; line-height: 1; text-transform: capitalize; margin-bottom: 0.5mm; }
+  .funcao-funcionario { font-size: 6.5pt; font-weight: 700; color: #7a1013; text-transform: capitalize; margin-bottom: 2mm; letter-spacing: 0.3px; }
+  
+  .grid-dados { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 5mm; font-size: 7.5pt; }
+  .campo-item { display: flex; flex-direction: column; }
+  .campo-label { font-weight: 700; color: #4c5869; font-size: 7pt; text-transform: capitalize; }
+  .campo-valor { font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* RODAPÉ E FAIXAS CIPA/BRIGADA */
+  .area-badges { width: 100%; display: flex; flex-direction: column; margin-top: auto; }
+  .rodape-bar { height: 3mm; background: #7a1013; width: 100%; }
+  
+  .badge-faixa { display: none; align-items: center; justify-content: space-between; padding: 0 3mm; height: 5.5mm; color: #fff; font-size: 4.2pt; font-weight: 700; width: 100%; }
+  .badge-cipa { background-color: #3b5e39; }
+  .badge-brigada { background-color: #9E0B0F; border-top: 0.5px solid rgba(255,255,255,0.2); }
+  
+  .badge-esq { display: flex; align-items: center; gap: 1.5mm; }
+  .badge-icon { font-size: 6pt; }
+  .badge-validade { font-weight: 500; font-size: 4pt; }
+
+  /* DESIGN DO VERSO */
+  .verso { background-image: url('RVC CRACHA JPG H - Copia.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; border: none; position: relative; }
+  .tapa-print { position: absolute; top: 0.1mm; right: 1mm; width: 7mm; height: 6mm; background-color: #f6f6f6; border-radius: 2px; z-index: 1; }
+  .logo-verso { position: absolute; top: 7mm; left: 4mm; width: 32mm; height: auto; object-fit: contain; z-index: 2; }
+
+  /* IMPRESSÃO */
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: none; }
+    .painel { display: none; }
+    .visualizacao { padding: 0; background: none; display: block; overflow: visible; }
+    .cracha-wrapper { transform: scale(1); margin: 0 auto; flex-direction: column; gap: 0; align-items: center; }
+    .cracha { box-shadow: none; border: 1px dashed #bbb; page-break-inside: avoid; }
+    .verso { border: none; transform: rotate(180deg); }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="painel">
+    <h2>Gerador de Crachá</h2>
+
+    <div class="grupo-input">
+      <label>Foto do Colaborador</label>
+      <button class="btn btn-upload" onclick="document.getElementById('inputFoto').click()">Carregar Foto</button>
+      <input type="file" id="inputFoto" accept="image/*" style="display:none">
+    </div>
+
+    <div class="grupo-input">
+      <label>Nome Completo</label>
+      <input type="text" id="nome" placeholder="Ex: João da Silva" value="NOME DO COLABORADOR">
+    </div>
+
+    <div class="grupo-input">
+      <label>Função / Cargo</label>
+      <input type="text" id="funcao" placeholder="Ex: Analista de Sistemas" value="FUNÇÃO / CARGO">
+    </div>
+
+    <div class="grupo-input">
+      <label>Unidade</label>
+      <input type="text" id="unidade" placeholder="Ex: Catalão - GO" value="Catalão - GO">
+    </div>
+
+    <div class="grupo-input">
+      <label>Setor</label>
+      <input type="text" id="setor" placeholder="Ex: Frios" value="Frios">
+    </div>
+
+    <div class="grupo-input">
+      <label>Certificações de Segurança</label>
+      <label class="checkbox-linha">
+        <input type="checkbox" id="check_cipa"> Ativar CIPA
+      </label>
+      <input type="date" id="data_cipa" style="display:none; margin-bottom: 10px;" title="Validade CIPA">
+      
+      <label class="checkbox-linha">
+        <input type="checkbox" id="check_brigada"> Ativar Brigada de Incêndio
+      </label>
+      <input type="date" id="data_brigada" style="display:none;" title="Validade Brigada">
+    </div>
+
+    <button class="btn btn-imprimir" onclick="window.print()">Imprimir Crachá</button>
+  </div>
+
+  <div class="visualizacao">
+    <div class="cracha-wrapper">
+      
+      <!-- FRENTE DO CRACHÁ -->
+      <div class="cracha">
+        <div class="topo-bar"></div>
+        <div class="conteudo-frente">
+          <div class="coluna-foto">
+            <div class="foto-frame"><img id="v_foto" src="https://via.placeholder.com/150" alt="Foto"></div>
+          </div>
+          <div class="coluna-dados">
+            <div class="header-logo"><img src="LOGO GRUPO RIO VERMELHO.jpg" alt="Rio Vermelho"></div>
+            <div class="nome-funcionario" id="v_nome">NOME DO COLABORADOR</div>
+            <div class="funcao-funcionario" id="v_funcao">FUNÇÃO / CARGO</div>
+            <div class="grid-dados">
+              <div class="campo-item"><span class="campo-label">Unidade</span><span class="campo-valor" id="v_unidade">Catalão - GO</span></div>
+              <div class="campo-item"><span class="campo-label">Setor</span><span class="campo-valor" id="v_setor">Frios</span></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- RODAPÉ DINÂMICO CIPA/BRIGADA -->
+        <div class="area-badges">
+          <div class="badge-faixa badge-cipa" id="faixa_cipa">
+            <div class="badge-esq">
+              <span class="badge-icon">🛡️</span>
+              <span>CIPA - COMISSÃO INTERNA DE PREVENÇÃO A ACIDENTE E ASSÉDIO</span>
+            </div>
+            <span class="badge-validade">Válido até: <span id="v_val_cipa">DD/MM/AAAA</span></span>
+          </div>
+          <div class="badge-faixa badge-brigada" id="faixa_brigada">
+            <div class="badge-esq">
+              <span class="badge-icon">🧯</span>
+              <span>BRIGADA DE INCÊNDIO</span>
+            </div>
+            <span class="badge-validade">Válido até: <span id="v_val_brigada">DD/MM/AAAA</span></span>
+          </div>
+          <div class="rodape-bar" id="rodape_padrao"></div>
+        </div>
+      </div>
+
+      <!-- VERSO DO CRACHÁ -->
+      <div class="cracha verso">
+        <div class="tapa-print"></div>
+        <img src="LOGO GRUPO RIO VERMELHO.jpg" class="logo-verso" alt="Logo Verso">
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  // Mapeamento de texto
+  const bindInput = (inputId, viewId, transform = v => v) => {
+    document.getElementById(inputId).addEventListener('input', e => {
+      document.getElementById(viewId).innerText = transform(e.target.value) || '-';
+    });
+  };
+
+  bindInput('nome', 'v_nome', v => v.toUpperCase());
+  bindInput('funcao', 'v_funcao', v => v.toUpperCase());
+  bindInput('unidade', 'v_unidade', v => v.toUpperCase());
+  bindInput('setor', 'v_setor', v => v.toUpperCase());
+
+  // Formatador de Datas
+  const bindDate = (inputId, viewId) => {
+    document.getElementById(inputId).addEventListener('change', e => {
+      const val = e.target.value;
+      if(!val) return;
+      const [ano, mes, dia] = val.split('-');
+      document.getElementById(viewId).innerText = `${dia}/${mes}/${ano}`;
+    });
+  };
+  bindDate('data_cipa', 'v_val_cipa');
+  bindDate('data_brigada', 'v_val_brigada');
+
+  // Lógica das Faixas CIPA / Brigada
+  const checkCipa = document.getElementById('check_cipa');
+  const dataCipaInput = document.getElementById('data_cipa');
+  const faixaCipa = document.getElementById('faixa_cipa');
+  
+  const checkBrigada = document.getElementById('check_brigada');
+  const dataBrigadaInput = document.getElementById('data_brigada');
+  const faixaBrigada = document.getElementById('faixa_brigada');
+  
+  const rodapePadrao = document.getElementById('rodape_padrao');
+
+  function atualizarBadges() {
+    const showCipa = checkCipa.checked;
+    const showBrigada = checkBrigada.checked;
+    
+    dataCipaInput.style.display = showCipa ? 'block' : 'none';
+    faixaCipa.style.display = showCipa ? 'flex' : 'none';
+    
+    dataBrigadaInput.style.display = showBrigada ? 'block' : 'none';
+    faixaBrigada.style.display = showBrigada ? 'flex' : 'none';
+    
+    rodapePadrao.style.display = (showCipa || showBrigada) ? 'none' : 'block';
+  }
+
+  checkCipa.addEventListener('change', atualizarBadges);
+  checkBrigada.addEventListener('change', atualizarBadges);
+
+  // Lógica da Foto
+  document.getElementById('inputFoto').addEventListener('change', e => {
+    if(e.target.files[0]) {
+      document.getElementById('v_foto').src = URL.createObjectURL(e.target.files[0]);
+    }
+  });
+</script>
+</body>
+</html>
