@@ -8,8 +8,19 @@
   body { background: #eef2f5; display: flex; height: 100vh; overflow: hidden; }
 
   /* PAINEL LATERAL */
-  .painel { width: 360px; background: #1e293b; color: #fff; padding: 24px; overflow-y: auto; flex-shrink: 0; box-shadow: 4px 0 10px rgba(0,0,0,0.1); }
+  .painel { 
+    width: 360px; 
+    background: #1e293b; 
+    color: #fff; 
+    padding: 24px; 
+    overflow-y: auto; 
+    flex-shrink: 0; 
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1); 
+    display: flex; 
+    flex-direction: column; /* Garante que os itens fiquem em coluna para o rodapé descer */
+  }
   .painel h2 { font-size: 18px; margin-bottom: 20px; color: #f8fafc; border-bottom: 2px solid #334155; padding-bottom: 8px; }
+  
   .grupo-input { margin-bottom: 14px; }
   .grupo-input label { display: block; font-size: 11px; font-weight: 600; text-transform: capitalize; color: #94a3b8; margin-bottom: 4px; }
   .grupo-input input[type="text"], .grupo-input input[type="date"] {
@@ -25,9 +36,29 @@
   .btn-imprimir { background: #22c55e; color: white; margin-top: 16px; font-size: 14px; }
   .btn:hover { opacity: 0.9; }
 
+  /* ASSINATURA DO RODAPÉ (Fora do media print) */
+  .sidebar-footer {
+    margin-top: auto; /* Empurra a assinatura para o fundo do menu */
+    padding-top: 20px;
+    margin-bottom: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+  .sidebar-footer .dev-name {
+    margin: 0;
+    font-size: 8px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.3px;
+  }
+  .sidebar-footer .dev-rights {
+    margin: 2px 0 0 0;
+    font-size: 7px;
+    color: #64748b;
+  }
+
   /* ÁREA DE VISUALIZAÇÃO */
   .visualizacao { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; overflow-y: auto; background: #cbd5e1; }
-
   .cracha-wrapper { transform: scale(1.5); transform-origin: center; display: flex; flex-direction: column; gap: 4px; margin: 50px 0; }
 
   /* CRACHÁ */
@@ -128,6 +159,12 @@
     </div>
 
     <button class="btn btn-imprimir" onclick="window.print()">Imprimir Crachá</button>
+    
+    <!-- Rodapé do Menu (Assinatura) -->
+    <div class="sidebar-footer">
+      <p class="dev-name">Nathalia Alves</p>
+      <p class="dev-rights">Desenvolvimento & Automação</p>
+    </div>
   </div>
 
   <div class="visualizacao">

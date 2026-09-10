@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../Downloads/build"
+		},
+		{
+			"path": "../Downloads/dist"
+		}
+	],
+	"settings": {}
+}
