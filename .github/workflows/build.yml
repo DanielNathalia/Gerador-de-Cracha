@@ -8,6 +8,9 @@ on:
 jobs:
   build-windows:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Baixar Codigo
         uses: actions/checkout@v4
@@ -16,6 +19,12 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.21'
+
+      - name: Baixar Dependencias (Gera go.mod automatico)
+        run: |
+          rm -f go.mod go.sum
+          go mod init gerador-crachas
+          go get github.com/webview/webview_go
 
       - name: Compilar para Windows
         run: go build -ldflags="-H windowsgui" -o Gerador_de_Crachas.exe main.go
@@ -28,6 +37,9 @@ jobs:
 
   build-linux:
     runs-on: ubuntu-22.04
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Baixar Codigo
         uses: actions/checkout@v4
@@ -37,10 +49,16 @@ jobs:
         with:
           go-version: '1.21'
 
-      - name: Instalar Dependencias no Ubuntu
+      - name: Instalar Dependencias graficas do Ubuntu
         run: |
           sudo apt-get update
           sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.0-dev
+
+      - name: Baixar Dependencias (Gera go.mod automatico)
+        run: |
+          rm -f go.mod go.sum
+          go mod init gerador-crachas
+          go get github.com/webview/webview_go
 
       - name: Compilar para Linux
         run: go build -o Gerador_de_Crachas_linux main.go
