@@ -14,10 +14,10 @@ jobs:
 
     steps:
     - name: Baixar Código
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Configurar Go
-      uses: actions/setup-go@v4
+      uses: actions/setup-go@v5
       with:
         go-version: '1.21'
 
@@ -36,7 +36,7 @@ jobs:
       run: go build -o Gerador_de_Crachas_linux main.go
 
     - name: Salvar Artefatos para Download
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: executavel-${{ matrix.os }}
         path: |
