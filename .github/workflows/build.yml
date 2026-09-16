@@ -1,0 +1,44 @@
+name: Compilar Executáveis (Windows e Linux)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - name: Baixar Código
+      uses: actions/checkout@v3
+
+    - name: Configurar Go
+      uses: actions/setup-go@v4
+      with:
+        go-version: '1.21'
+
+    - name: Instalar Dependências no Ubuntu
+      if: matrix.os == 'ubuntu-latest'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.0-dev
+
+    - name: Compilar para Windows
+      if: matrix.os == 'windows-latest'
+      run: go build -ldflags="-H windowsgui" -o Gerador_de_Crachas.exe main.go
+
+    - name: Compilar para Linux
+      if: matrix.os == 'ubuntu-latest'
+      run: go build -o Gerador_de_Crachas_linux main.go
+
+    - name: Salvar Artefatos para Download
+      uses: actions/upload-artifact@v3
+      with:
+        name: executavel-${{ matrix.os }}
+        path: |
+          Gerador_de_Crachas.exe
+          Gerador_de_Crachas_linux
