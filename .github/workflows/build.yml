@@ -6,42 +6,47 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-
+  build-windows:
+    runs-on: windows-latest
     steps:
-    - name: Baixar Codigo
-      uses: actions/checkout@v4
+      - name: Baixar Codigo
+        uses: actions/checkout@v4
 
-    - name: Configurar Go
-      uses: actions/setup-go@v5
-      with:
-        go-version: '1.21'
+      - name: Configurar Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
 
-    - name: Instalar Dependencias no Ubuntu
-      if: matrix.os == 'ubuntu-latest'
-      run: |
-        sudo apt-get update -y
-        sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.0-dev libjavascriptcoregtk-4.0-dev
+      - name: Compilar para Windows
+        run: go build -ldflags="-H windowsgui" -o Gerador_de_Crachas.exe main.go
 
-    - name: Baixar Modulos Go
-      run: go mod tidy
+      - name: Salvar Artefato Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: executavel-windows
+          path: Gerador_de_Crachas.exe
 
-    - name: Compilar para Windows
-      if: matrix.os == 'windows-latest'
-      run: go build -ldflags="-H windowsgui" -o Gerador_de_Crachas.exe main.go
+  build-linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Baixar Codigo
+        uses: actions/checkout@v4
 
-    - name: Compilar para Linux
-      if: matrix.os == 'ubuntu-latest'
-      run: go build -o Gerador_de_Crachas_linux main.go
+      - name: Configurar Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
 
-    - name: Salvar Artefatos para Download
-      uses: actions/upload-artifact@v4
-      with:
-        name: executavel-${{ matrix.os }}
-        path: |
-          Gerador_de_Crachas.exe
-          Gerador_de_Crachas_linux
+      - name: Instalar Dependencias no Ubuntu
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.0-dev
+
+      - name: Compilar para Linux
+        run: go build -o Gerador_de_Crachas_linux main.go
+
+      - name: Salvar Artefato Linux
+        uses: actions/upload-artifact@v4
+        with:
+          name: executavel-linux
+          path: Gerador_de_Crachas_linux
