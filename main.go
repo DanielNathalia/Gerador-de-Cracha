@@ -12,6 +12,7 @@ func main() {
 	// Cria a janela: debug (false)
 	w := webview.New(false)
 	defer w.Destroy()
+	applyWindowIcon(w)
 
 	w.SetTitle("Gerador de Crachás")
 	w.SetSize(1200, 800, webview.HintNone)

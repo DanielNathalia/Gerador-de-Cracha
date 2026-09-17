@@ -28,6 +28,9 @@ jobs:
       - name: Baixar dependências Go
         run: go mod download
 
+      - name: Incorporar ícone no executável Windows
+        run: go run github.com/akavel/rsrc@v0.10.2 -ico logo.ico -o icon_windows_amd64.syso
+
       - name: Compilar para Windows
         run: go build -trimpath -ldflags="-H windowsgui" -o Gerador_de_Crachas.exe .
 
@@ -86,5 +89,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: executavel-linux
-          path: Gerador_de_Crachas_linux
+          path: |
+            Gerador_de_Crachas_linux
+            Gerador_de_Crachas.desktop
+            logo.png
           if-no-files-found: error
+
