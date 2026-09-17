@@ -1,76 +1,90 @@
-name: Compilar Executaveis (Windows e Linux)
+name: Compilar executáveis (Windows e Linux)
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build-windows:
+    name: Windows
     runs-on: windows-latest
     defaults:
       run:
         shell: bash
     steps:
-      - name: Baixar Codigo
+      - name: Baixar código
         uses: actions/checkout@v4
 
       - name: Configurar Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.21'
+          go-version: "1.21"
+          cache: true
 
-      - name: Baixar Dependencias (Gera go.mod automatico)
-        run: |
-          rm -f go.mod go.sum
-          go mod init gerador-crachas
-          go get github.com/webview/webview_go
+      - name: Baixar dependências Go
+        run: go mod download
 
       - name: Compilar para Windows
-        run: go build -ldflags="-H windowsgui" -o Gerador_de_Crachas.exe main.go
+        run: go build -trimpath -ldflags="-H windowsgui" -o Gerador_de_Crachas.exe .
 
-      - name: Salvar Artefato Windows
+      - name: Salvar artefato Windows
         uses: actions/upload-artifact@v4
         with:
           name: executavel-windows
           path: Gerador_de_Crachas.exe
+          if-no-files-found: error
 
   build-linux:
-    runs-on: ubuntu-22.04
+    name: Linux (Ubuntu 24.04)
+    runs-on: ubuntu-24.04
     defaults:
       run:
         shell: bash
     steps:
-      - name: Baixar Codigo
+      - name: Baixar código
         uses: actions/checkout@v4
 
       - name: Configurar Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.21'
+          go-version: "1.21"
+          cache: true
 
-      - name: Instalar Dependencias graficas do Ubuntu
+      - name: Instalar dependências gráficas
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+          sudo apt-get install -y \
+            build-essential \
+            pkg-config \
+            libgtk-3-dev \
+            libwebkit2gtk-4.1-dev
 
-      - name: Baixar Dependencias (Gera go.mod automatico)
+      - name: Compatibilizar nome antigo do pkg-config
         run: |
-          rm -f go.mod go.sum
-          go mod init gerador-crachas
-          go get github.com/webview/webview_go
+          # webview_go usa o nome histórico webkit2gtk-4.0 no #cgo.
+          # No Ubuntu 24.04, a biblioteca fornecida é 4.1. O alias aponta
+          # para o arquivo .pc de 4.1, sem renomear ou falsificar bibliotecas.
+          WEBKIT_PC="$(find /usr/lib /usr/local/lib -path '*/pkgconfig/webkit2gtk-4.1.pc' -print -quit)"
+          test -n "$WEBKIT_PC"
+          PKG_CONFIG_DIR="$(dirname "$WEBKIT_PC")"
+          test -n "$PKG_CONFIG_DIR"
+          test -f "$PKG_CONFIG_DIR/webkit2gtk-4.1.pc"
+          sudo ln -sf "webkit2gtk-4.1.pc" "$PKG_CONFIG_DIR/webkit2gtk-4.0.pc"
+          pkg-config --modversion webkit2gtk-4.0
+
+      - name: Baixar dependências Go
+        run: go mod download
 
       - name: Compilar para Linux
-        run: go build -o Gerador_de_Crachas_linux main.go
+        run: go build -trimpath -o Gerador_de_Crachas_linux .
 
-      - name: Salvar Artefato Linux
+      - name: Salvar artefato Linux
         uses: actions/upload-artifact@v4
         with:
           name: executavel-linux
           path: Gerador_de_Crachas_linux
-
-      - name: Criar atalhos simbólicos para WebKit e Soup
-        run: |
-          sudo ln -s /usr/lib/x86_64-linux-gnu/libwebkit2gtk-4.1.so.0 /usr/lib/x86_64-linux-gnu/libwebkit2gtk-4.0.so
-          sudo ln -s /usr/lib/x86_64-linux-gnu/libjavascriptcoregtk-4.1.so.0 /usr/lib/x86_64-linux-gnu/libjavascriptcoregtk-4.0.so
-          sudo ln -s /usr/lib/x86_64-linux-gnu/libsoup-3.0.so.0 /usr/lib/x86_64-linux-gnu/libsoup-2.4.so.1
+          if-no-files-found: error
