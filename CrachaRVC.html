@@ -237,12 +237,11 @@
 
   /* IMPRESSÃO DO CRACHÁ ATUAL */
   @media print {
-    @page { size: A4 portrait; margin: 0; }
     body:not(.imprimindo-fila) .painel { display: none; }
-    body:not(.imprimindo-fila) { background: none; display: block; width: 210mm; min-height: 297mm; margin: 0; padding: 0; }
-    body:not(.imprimindo-fila) .visualizacao { width: 210mm; height: 297mm; min-height: 297mm; box-sizing: border-box; padding: 2px; background: none; display: flex; align-items: center; justify-content: center; overflow: visible; }
-    body:not(.imprimindo-fila) .cracha-wrapper { transform: scale(1); transform-origin: center; margin: 0; flex-direction: column; gap: 0; align-items: center; justify-content: center; }
-    body:not(.imprimindo-fila) .cracha { box-shadow: none; border: 10spx dashed #bbb; page-break-inside: avoid; }
+    body:not(.imprimindo-fila) { background: none; }
+    body:not(.imprimindo-fila) .visualizacao { padding: 0; background: none; display: block; overflow: visible; }
+    body:not(.imprimindo-fila) .cracha-wrapper { transform: scale(1); margin: 0 auto; flex-direction: column; gap: 0; align-items: center; }
+    body:not(.imprimindo-fila) .cracha { box-shadow: none; border: 1px dashed #bbb; page-break-inside: avoid; }
     body:not(.imprimindo-fila) .verso { border: none; transform: rotate(180deg); }
   }
 </style>
@@ -484,8 +483,7 @@
       .fila-item-print .cracha { display:flex !important; flex:none !important; flex-direction:column !important; width:85.6mm !important; height:53.9mm !important; min-width:85.6mm !important; min-height:53.9mm !important; box-sizing:border-box !important; margin:0 !important; padding:0 !important; transform:none !important; box-shadow:none !important; border:1px dashed #bbb !important; }
       .fila-item-print .cracha.verso { transform:rotate(180deg) !important; border:none !important; }
       .fila-item-print .verso { transform:rotate(180deg) !important; }
-      .print-current { min-height:297mm !important; height:297mm !important; display:flex !important; align-items:center !important; justify-content:center !important; overflow:visible !important; }
-      .print-current .conjunto-cracha { display:flex !important; flex-direction:column !important; gap:0 !important; width:85.6mm !important; height:107.8mm !important; margin:0 auto !important; }
+      .print-current .conjunto-cracha { display:flex !important; flex-direction:column !important; gap:0 !important; width:85.6mm !important; }
       .print-current .cracha { flex:none !important; box-shadow:none !important; page-break-inside:avoid !important; }
       * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
     `;
