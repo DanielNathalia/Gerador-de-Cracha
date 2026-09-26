@@ -95,3 +95,54 @@ jobs:
             logo.png
           if-no-files-found: error
 
+      - name: Montar pacote .deb
+        run: |
+          set -e
+          PKG_NAME="gerador-de-crachas"
+          PKG_VERSION="1.0.${{ github.run_number }}"
+          PKG_ARCH="amd64"
+          BUILD_DIR="pkgroot"
+
+          rm -rf "$BUILD_DIR"
+          mkdir -p "$BUILD_DIR/DEBIAN"
+          mkdir -p "$BUILD_DIR/usr/bin"
+          mkdir -p "$BUILD_DIR/usr/share/applications"
+          mkdir -p "$BUILD_DIR/usr/share/pixmaps"
+
+          cp Gerador_de_Crachas_linux "$BUILD_DIR/usr/bin/$PKG_NAME"
+          chmod 755 "$BUILD_DIR/usr/bin/$PKG_NAME"
+          cp logo.png "$BUILD_DIR/usr/share/pixmaps/$PKG_NAME.png"
+
+          {
+            echo "[Desktop Entry]"
+            echo "Name=Gerador de Crachás"
+            echo "Exec=$PKG_NAME"
+            echo "Icon=$PKG_NAME"
+            echo "Type=Application"
+            echo "Terminal=false"
+            echo "Categories=Utility;"
+          } > "$BUILD_DIR/usr/share/applications/$PKG_NAME.desktop"
+
+          {
+            echo "Package: $PKG_NAME"
+            echo "Version: $PKG_VERSION"
+            echo "Section: utils"
+            echo "Priority: optional"
+            echo "Architecture: $PKG_ARCH"
+            echo "Depends: libwebkit2gtk-4.1-0, libgtk-3-0"
+            echo "Maintainer: Grupo Rio Vermelho <contato@gruporiovermelho.com.br>"
+            echo "Description: Gerador de crachas do Grupo Rio Vermelho"
+            echo " Aplicativo desktop para gerar e imprimir crachas de colaboradores,"
+            echo " com fila de impressao (4 por folha A4)."
+          } > "$BUILD_DIR/DEBIAN/control"
+
+          dpkg-deb --build --root-owner-group "$BUILD_DIR" "${PKG_NAME}_${PKG_VERSION}_${PKG_ARCH}.deb"
+
+      - name: Salvar pacote .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacote-deb-linux
+          path: "*.deb"
+          if-no-files-found: error
+
+
