@@ -2,6 +2,8 @@
 
 package main
 
-import "github.com/webview/webview_go"
+import (
+	webview "github.com/webview/webview_go"
+)
 
 func applyWindowIcon(w webview.WebView) {}
