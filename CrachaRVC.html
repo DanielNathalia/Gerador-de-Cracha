@@ -138,7 +138,7 @@
     box-sizing: border-box;
     display: grid;
     grid-template-columns: 85.6mm 85.6mm;
-    grid-template-rows: 53.9mm 53.9mm;
+     grid-template-rows: 107.8mm 107.8mm;
     justify-content: center;
     align-content: center;
     column-gap: 10mm;
@@ -148,14 +148,20 @@
     break-after: page;
   }
   body.imprimindo-fila .fila-pagina:last-child { page-break-after: auto; break-after: auto; }
-  body.imprimindo-fila .fila-item-print {
-    width: 85.6mm;
-    height: 53.9mm;
+   body.imprimindo-fila .fila-item-print {
+     width: 85.6mm;
+     height: 107.8mm;
     margin: 0;
     padding: 0;
-    display: block;
-    overflow: hidden;
-  }
+     display: block;
+     overflow: hidden;
+   }
+   body.imprimindo-fila .fila-item-print .conjunto-cracha {
+     width: 85.6mm;
+     height: 107.8mm;
+     display: flex;
+     flex-direction: column;
+   }
   body.imprimindo-fila .fila-item-print .cracha {
     width: 85.6mm;
     height: 53.9mm;
@@ -197,7 +203,7 @@
       box-sizing: border-box !important;
       display: grid !important;
       grid-template-columns: 85.6mm 85.6mm !important;
-      grid-template-rows: 53.9mm 53.9mm !important;
+       grid-template-rows: 107.8mm 107.8mm !important;
       justify-content: center !important;
       align-content: center !important;
       column-gap: 10mm !important;
@@ -207,14 +213,20 @@
       break-after: page !important;
     }
     body.imprimindo-fila .fila-pagina:last-child { page-break-after: auto !important; break-after: auto !important; }
-    body.imprimindo-fila .fila-item-print {
-      width: 85.6mm !important;
-      height: 53.9mm !important;
+     body.imprimindo-fila .fila-item-print {
+       width: 85.6mm !important;
+       height: 107.8mm !important;
       margin: 0 !important;
       padding: 0 !important;
-      display: block !important;
-      overflow: hidden !important;
-    }
+       display: block !important;
+       overflow: hidden !important;
+     }
+     body.imprimindo-fila .fila-item-print .conjunto-cracha {
+       width: 85.6mm !important;
+       height: 107.8mm !important;
+       display: flex !important;
+       flex-direction: column !important;
+     }
     body.imprimindo-fila .fila-item-print .cracha {
       width: 85.6mm !important;
       height: 53.9mm !important;
@@ -493,9 +505,14 @@
     return true;
   }
 
-  document.getElementById('btnImprimirAtual').addEventListener('click', () => {
-    window.print();
-  });
+  // O botão de impressão individual pode permanecer oculto/comentado.
+  // Não deixe a ausência dele interromper os eventos da fila.
+  const btnImprimirAtual = document.getElementById('btnImprimirAtual');
+  if (btnImprimirAtual) {
+    btnImprimirAtual.addEventListener('click', () => {
+      window.print();
+    });
+  }
   document.getElementById('btnAdicionarFila').addEventListener('click', adicionarCrachaaFila);
   document.getElementById('btnImprimirFila').addEventListener('click', () => {
     if (prepararImpressaoFila()) {
