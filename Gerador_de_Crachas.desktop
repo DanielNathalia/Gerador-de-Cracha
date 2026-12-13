@@ -1,7 +1,0 @@
-[Desktop Entry]
-Name=Gerador de Crachás
-Exec=./Gerador_de_Crachas_linux
-Icon=./logo.png
-Type=Application
-Terminal=false
-Categories=Utility;

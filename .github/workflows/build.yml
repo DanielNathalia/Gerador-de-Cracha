@@ -29,7 +29,7 @@ jobs:
         run: go mod download
 
       - name: Incorporar ícone no executável Windows
-        run: go run github.com/akavel/rsrc@v0.10.2 -ico logo.ico -o icon_windows_amd64.syso
+        run: go run github.com/akavel/rsrc@v0.10.2 -ico logo.png -o icon_windows_amd64.syso
 
       - name: Compilar para Windows
         run: go build -trimpath -ldflags="-H windowsgui" -o Gerador_de_Crachas.exe .

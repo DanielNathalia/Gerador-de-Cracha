@@ -1,0 +1,20 @@
+# Binários e builds
+*.exe
+*.dll
+*.so
+*.dylib
+gerador-crachas
+gerador-crachas.exe
+
+# Ambientes e caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

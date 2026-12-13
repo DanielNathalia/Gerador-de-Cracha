@@ -1,0 +1,183 @@
+
+<head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Gerador de Crachá - White-Label</title>
+      <link href="../logo.png" rel="shortcut icon" type="image/x-icon" />
+      <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<aside class="painel">
+      <h2>Gerador de Crachá</h2>
+
+      <!-- DADOS DO COLABORADOR -->
+      <div class="grupo-input">
+            <label for="inputFoto">Foto do Colaborador (3x4)</label>
+            <button class="btn btn-upload" id="btnCarregarFoto" type="button">Carregar Foto</button>
+            <input accept="image/*" id="inputFoto" style="display: none;" type="file" />
+      </div>
+
+      <div class="grupo-input">
+            <label for="nome">Nome Completo</label>
+            <input id="nome" placeholder="Ex: João da Silva" type="text" value="NOME DO COLABORADOR" />
+      </div>
+
+      <div class="grupo-input">
+            <label for="funcao">Função / Cargo</label>
+            <input id="funcao" placeholder="Ex: Analista de Sistemas" type="text" value="FUNÇÃO / CARGO" />
+      </div>
+
+      <div class="grupo-input">
+            <label for="unidade">Unidade</label>
+            <input id="unidade" placeholder="Ex: Catalão - GO" type="text" value="Catalão - GO" />
+      </div>
+
+      <div class="grupo-input">
+            <label for="setor">Setor</label>
+            <input id="setor" placeholder="Ex: Operações" type="text" value="Operações" />
+      </div>
+
+      <!-- CERTIFICAÇÕES -->
+      <div class="grupo-input">
+            <label>Certificações de Segurança</label>
+            <label class="checkbox-linha">
+                  <input id="check_cipa" type="checkbox" /> Ativar CIPA
+            </label>
+            <input id="data_cipa" style="display: none; margin-bottom: 10px;" title="Validade CIPA" type="date" />
+
+            <label class="checkbox-linha">
+                  <input id="check_brigada" type="checkbox" /> Ativar Brigada de Incêndio
+            </label>
+            <input id="data_brigada" style="display: none;" title="Validade Brigada" type="date" />
+      </div>
+
+      <!-- PERSONALIZAÇÃO WHITE-LABEL -->
+      <details class="secao-whitelabel">
+            <summary>Personalização White-Label</summary>
+            <div class="conteudo-whitelabel">
+                  <div class="grupo-input">
+                        <label for="wl_empresa">Nome da Empresa</label>
+                        <input id="wl_empresa" placeholder="Ex: Grupo Horizonte" type="text" value="Grupo Horizonte" />
+                  </div>
+
+                  <div class="grupo-input">
+                        <label for="wl_cor">Cor Principal</label>
+                        <div class="cor-linha">
+                              <input id="wl_cor" type="color" value="#1e3a8a" />
+                              <span id="wl_cor_hex">#1E3A8A</span>
+                        </div>
+                  </div>
+
+                  <div class="grupo-input">
+                        <label for="wl_logo">Logo da Empresa (Frente)</label>
+                        <div class="linha-botoes-mini">
+                              <button class="btn btn-mini" id="btnUploadLogo" type="button">Enviar Logo</button>
+                              <button class="btn btn-mini secundario" id="btnResetLogo" type="button">Padrão</button>
+                        </div>
+                        <input accept="image/*" id="wl_logo" style="display: none;" type="file" />
+                  </div>
+
+                  <div class="grupo-input">
+                        <label for="wl_verso">Imagem de Fundo do Verso</label>
+                        <div class="linha-botoes-mini">
+                              <button class="btn btn-mini" id="btnUploadVerso" type="button">Enviar Verso</button>
+                              <button class="btn btn-mini secundario" id="btnResetVerso" type="button">Limpar</button>
+                        </div>
+                        <input accept="image/*" id="wl_verso" style="display: none;" type="file" />
+                  </div>
+
+                  <button class="btn btn-reset-wl" id="btnResetWhiteLabel" type="button">Restaurar Padrão White-Label</button>
+            </div>
+      </details>
+
+      <!-- FILA DE IMPRESSÃO -->
+      <div class="fila-acoes">
+            <button class="btn btn-fila" id="btnAdicionarFila" type="button">Adicionar crachá à fila</button>
+            <button class="btn btn-fila" id="btnImprimirFila" type="button">Imprimir fila</button>
+            <button class="btn btn-fila secundario" id="btnLimparFila" type="button">Limpar fila</button>
+            <div class="fila-status" id="filaStatus">0 crachás na fila</div>
+            <div class="fila-lista" id="filaLista"></div>
+      </div>
+
+      <div class="sidebar-footer">
+            <p class="dev-name">Developed by</p>
+            <p class="dev-rights">Nathalia Alves</p>
+            <p class="dev-rights">GitHub: DanielNathalia</p>
+      </div>
+</aside>
+
+<!-- ÁREA CENTRAL DE PREVIEW -->
+<!-- ÁREA CENTRAL DE PREVIEW -->
+<main class="visualizacao">
+      <div class="palco-preview">
+            <!-- CRACHÁ -->
+            <div class="cracha-wrapper">
+                  <div class="conjunto-cracha primeiro">
+                        <div class="cracha frente">
+                              <div class="topo-bar"></div>
+                              <div class="conteudo-frente">
+                                    <div class="coluna-foto">
+                                          <div class="foto-frame">
+                                                <img alt="Foto do colaborador" id="v_foto" src="" />
+                                          </div>
+                                    </div>
+                                    <div class="coluna-dados">
+                                          <div class="header-logo">
+                                                <img alt="Logo da empresa" id="v_logo" src="" />
+                                                <span class="logo-texto-fallback" id="v_logo_texto">GRUPO HORIZONTE</span>
+                                          </div>
+                                          <div class="nome-funcionario" id="v_nome">NOME DO COLABORADOR</div>
+                                          <div class="funcao-funcionario" id="v_funcao">FUNÇÃO / CARGO</div>
+                                          <div class="grid-dados">
+                                                <div class="campo-item">
+                                                      <span class="campo-label">Unidade</span>
+                                                      <span class="campo-valor" id="v_unidade">Matriz_SP</span>
+                                                </div>
+                                                <div class="campo-item">
+                                                      <span class="campo-label">Setor</span>
+                                                      <span class="campo-valor" id="v_setor">OPERAÇÕES</span>
+                                                </div>
+                                          </div>
+                                    </div>
+                              </div>
+
+                              <div class="area-badges">
+                                    <div class="badge-faixa badge-cipa" id="faixa_cipa">
+                                          <div class="badge-esq">
+                                                <span class="badge-icon">🛡️</span>
+                                                <span>CIPA - COMISSÃO INTERNA DE PREVENÇÃO A ACIDENTE E ASSÉDIO</span>
+                                          </div>
+                                          <span class="badge-validade">Válido até: <span id="v_val_cipa">DD/MM/AAAA</span></span>
+                                    </div>
+
+                                    <div class="badge-faixa badge-brigada" id="faixa_brigada">
+                                          <div class="badge-esq">
+                                                <span class="badge-icon">🧯</span>
+                                                <span>BRIGADA DE INCÊNDIO</span>
+                                          </div>
+                                          <span class="badge-validade">Válido até: <span id="v_val_brigada">DD/MM/AAAA</span></span>
+                                    </div>
+
+                                    <div class="rodape-bar" id="rodape_padrao"></div>
+                              </div>
+                        </div>
+
+                        <!-- VERSO DO CRACHÁ -->
+                        <div class="cracha verso" id="v_verso">
+                              <img
+                                      src="modelo-verso-cracha.jpeg"
+                                      alt="Verso do crachá"
+                                      id="v_verso_img"
+                                      class="verso-imagem"
+                              />
+                        </div>
+                  </div>
+            </div>
+      </div>
+</main>
+
+<!-- CONTÊINER DA FILA DE IMPRESSÃO -->
+<div class="fila-impressao" id="filaImpressao"></div>
+
+<script src="app.js"></script>
+</body>

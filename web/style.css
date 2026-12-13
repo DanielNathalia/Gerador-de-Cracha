@@ -1,0 +1,938 @@
+:root {
+    --cor-primaria: #1e3a8a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #eef2f5;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* PAINEL LATERAL */
+.painel {
+    width: 365px;
+    background: #1e293b;
+    color: #fff;
+    padding: 22px;
+    overflow-y: auto;
+    flex-shrink: 0;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+}
+
+.painel h2 {
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #f8fafc;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 8px;
+}
+
+.grupo-input {
+    margin-bottom: 13px;
+}
+
+.grupo-input label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.grupo-input input[type="text"],
+.grupo-input input[type="date"] {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+
+.grupo-input input:focus {
+    border-color: var(--cor-primaria);
+}
+
+.checkbox-linha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.checkbox-linha input {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--cor-primaria);
+}
+
+.btn {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 11.5px;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    margin-top: 6px;
+}
+
+.btn:hover {
+    opacity: 0.92;
+}
+
+.btn:active {
+    transform: scale(0.99);
+}
+
+.btn-upload {
+    background: #3b82f6;
+    color: #fff;
+}
+
+/* WHITE-LABEL NO PAINEL */
+.secao-whitelabel {
+    margin-top: 8px;
+    margin-bottom: 12px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.secao-whitelabel summary {
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+    cursor: pointer;
+    list-style: none;
+    background: #172033;
+}
+
+.secao-whitelabel summary::-webkit-details-marker {
+    display: none;
+}
+
+.conteudo-whitelabel {
+    padding: 12px;
+    border-top: 1px solid #1e293b;
+}
+
+.cor-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1e293b;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+}
+
+.cor-linha input[type="color"] {
+    width: 34px;
+    height: 26px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.cor-linha span {
+    font-size: 12px;
+    font-family: monospace;
+    color: #e2e8f0;
+}
+
+.linha-botoes-mini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.btn-mini {
+    margin-top: 0;
+    padding: 7px 8px;
+    font-size: 10.5px;
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-mini.secundario {
+    background: #334155;
+}
+
+.btn-reset-wl {
+    background: #334155;
+    color: #f8fafc;
+    margin-top: 8px;
+}
+
+/* ASSINATURA */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 18px;
+    margin-bottom: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+}
+
+.sidebar-footer .dev-name {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.3px;
+}
+
+.sidebar-footer .dev-rights {
+    margin-top: 2px;
+    font-size: 8px;
+    color: #64748b;
+}
+
+/* ÁREA DE VISUALIZAÇÃO */
+.visualizacao {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 32px;
+    overflow-y: auto;
+    background:
+            radial-gradient(circle at top, rgba(255, 255, 255, 0.65), transparent 60%),
+            #e2e8f0;
+}
+
+.palco-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cracha-wrapper {
+    transform: scale(1.45);
+    transform-origin: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 42px 0;
+}
+
+.foto-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body:not(.imprimindo-fila) .painel {
+        display: none !important;
+    }
+
+    body:not(.imprimindo-fila) {
+        background: none;
+        display: block;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 0;
+    }
+
+    body:not(.imprimindo-fila) .visualizacao {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        padding: 2mm;
+        background: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body:not(.imprimindo-fila) .cracha-wrapper {
+        transform: scale(1);
+        margin: 0;
+    }
+
+    body:not(.imprimindo-fila) .cracha {
+        box-shadow: none;
+        border: 1px dashed #bbb;
+        page-break-inside: avoid;
+    }
+}
+/* CONTROLE DE ENQUADRAMENTO / ZOOM 3X4 */
+.barra-enquadramento {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.enquadramento-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #1e293b;
+}
+
+.controles-pan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.controle-slider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #475569;
+}
+
+.controle-slider label {
+    min-width: 50px;
+    font-weight: 600;
+}
+
+.controle-slider input[type="range"] {
+    flex: 1;
+    accent-color: var(--cor-primaria);
+    cursor: pointer;
+}
+
+.btn-link-acao {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: var(--cor-primaria);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* CRACHÁ */
+.cracha-wrapper {
+    transform: scale(1.45);
+    transform-origin: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 42px 0;
+}
+
+.cracha {
+    width: 100mm;
+    height: 70mm;
+    background: #ffffff;
+    border-radius: 3mm;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #94a3b8;
+}
+
+/* DESIGN DA FRENTE */
+.topo-bar {
+    height: 6mm;
+    background: var(--cor-primaria);
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.conteudo-frente {
+    display: flex;
+    padding: 3mm 4mm;
+    gap: 4mm;
+    flex: 1;
+}
+
+.coluna-foto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 26mm;
+}
+
+.foto-frame {
+    width: 24mm;
+    height: 30mm;
+    border-radius: 2mm;
+    border: 1.5pt solid var(--cor-primaria);
+    overflow: hidden;
+    background: #f1f5f9;
+    position: relative;
+}
+
+.foto-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+    transition: transform 0.08s ease-out;
+}
+
+.coluna-dados {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.header-logo {
+    height: 7mm;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 1mm;
+}
+
+.header-logo img {
+    max-height: 100%;
+    max-width: 45mm;
+    object-fit: contain;
+}
+
+.logo-texto-fallback {
+    font-size: 7.5pt;
+    font-weight: 800;
+    color: var(--cor-primaria);
+    letter-spacing: 0.4px;
+    display: none;
+}
+
+.nome-funcionario {
+    font-size: 9pt;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 0.5mm;
+}
+
+.funcao-funcionario {
+    font-size: 6.5pt;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    text-transform: uppercase;
+    margin-bottom: 2mm;
+    letter-spacing: 0.3px;
+}
+
+.grid-dados {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm 5mm;
+    font-size: 7.5pt;
+}
+
+.campo-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo-label {
+    font-weight: 700;
+    color: #4c5869;
+    font-size: 7pt;
+}
+
+.campo-valor {
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* RODAPÉ E FAIXAS CIPA/BRIGADA */
+.area-badges {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+}
+
+.rodape-bar {
+    height: 3mm;
+    background: var(--cor-primaria);
+    width: 100%;
+}
+
+.badge-faixa {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3mm;
+    height: 5.5mm;
+    color: #fff;
+    font-size: 4.2pt;
+    font-weight: 700;
+    width: 100%;
+}
+
+.badge-cipa {
+    background-color: #3b5e39;
+}
+
+.badge-brigada {
+    background-color: #9e0b0f;
+    border-top: 0.5px solid rgba(255, 255, 255, 0.2);
+}
+
+.badge-esq {
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+}
+
+.badge-icon {
+    font-size: 6pt;
+}
+
+.badge-validade {
+    font-weight: 500;
+    font-size: 6pt;
+}
+
+/* VERSO */
+.verso {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: none;
+    position: relative;
+}
+
+/* AÇÕES RÁPIDAS NO PREVIEW */
+.acoes-rapidas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.acao-rapida {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.acao-rapida:hover {
+    opacity: 0.93;
+    transform: translateY(-1px);
+}
+
+.acao-rapida.primaria {
+    background: #2563eb;
+}
+
+.acao-rapida.sucesso {
+    background: #16a34a;
+}
+
+.acao-rapida.neutra {
+    background: #475569;
+}
+/* No preview normal da tela, oculta o verso para manter a visualização limpa */
+.cracha-wrapper .cracha.verso {
+    display: none;
+}
+/* Empilha frente e verso no preview e na impressão */
+.conjunto-cracha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.cracha-wrapper {
+    transform: scale(1.12);
+    transform-origin: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.cracha.verso {
+    display: flex !important;
+    flex-direction: column;
+    transform: rotate(180deg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #ffffff;
+    border-top: 1px dashed #cbd5e1;
+    position: relative;
+}
+
+.verso-padrao {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.verso-topo {
+    height: 5mm;
+    background: var(--cor-primaria);
+}
+
+.verso-corpo {
+    padding: 5mm 6mm;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5mm;
+    color: #334155;
+    font-size: 6.5pt;
+    line-height: 1.35;
+}
+
+.verso-corpo strong {
+    color: var(--cor-primaria);
+    font-size: 8.5pt;
+    letter-spacing: 0.4px;
+}
+
+.verso-rodape {
+    height: 3mm;
+    background: var(--cor-primaria);
+}
+
+/* Na impressão da fila: exibe frente + verso juntos dentro de cada item */
+body.imprimindo-fila .fila-item-print .conjunto-cracha {
+    width: 102mm;
+    height: 140mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+}
+
+body.imprimindo-fila .fila-item-print .cracha {
+    width: 102mm;
+    height: 70mm;
+    min-height: 70mm;
+    max-height: 70mm;
+    box-sizing: border-box;
+    transform: none;
+    box-shadow: none;
+    border: 1px dashed #bbb;
+    display: flex;
+    flex-direction: column;
+    visibility: visible !important;
+}
+
+body.imprimindo-fila .fila-item-print .cracha.verso {
+    display: flex !important;
+    transform: rotate(180deg);
+}
+
+/* Na impressão do crachá atual: exibe frente + verso na folha A4 */
+@media print {
+    body:not(.imprimindo-fila) .cracha-wrapper {
+        transform: scale(1);
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4mm;
+    }
+
+    body:not(.imprimindo-fila) .cracha-wrapper .cracha.verso {
+        display: flex !important;
+        transform: rotate(180deg);
+    }
+}
+
+/* FILA DE IMPRESSÃO */
+.fila-acoes {
+    margin-top: 8px;
+    display: grid;
+    gap: 7px;
+}
+
+.btn-fila {
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-fila.secundario {
+    background: #475569;
+}
+
+.fila-status {
+    margin-top: 6px;
+    padding: 9px 10px;
+    border-radius: 6px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 11px;
+    text-align: center;
+}
+
+.fila-lista {
+    margin-top: 6px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.fila-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 8px;
+    margin-bottom: 5px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 5px;
+    font-size: 10.5px;
+    color: #e2e8f0;
+}
+
+.fila-item button {
+    border: 0;
+    background: #7f1d1d;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 3px 7px;
+    font-size: 10px;
+}
+
+.fila-impressao {
+    display: none;
+}
+
+/* IMPRESSÃO DA FILA */
+body.imprimindo-fila {
+    display: block !important;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+}
+
+body.imprimindo-fila > *:not(#filaImpressao) {
+    display: none !important;
+}
+
+body.imprimindo-fila #filaImpressao {
+    display: block !important;
+    visibility: visible !important;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #000;
+}
+
+body.imprimindo-fila .fila-pagina {
+    width: 210mm;
+    height: 297mm;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 102mm 102mm;
+    grid-template-rows: 140mm 140mm;
+    justify-content: center;
+    align-content: center;
+    column-gap: 4mm;
+    row-gap: 10mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+}
+
+body.imprimindo-fila .fila-pagina:last-child {
+    page-break-after: auto;
+    break-after: auto;
+}
+
+body.imprimindo-fila .fila-item-print {
+    width: 102mm;
+    height: 140mm;
+    overflow: hidden;
+}
+
+body.imprimindo-fila .fila-item-print .conjunto-cracha {
+    width: 102mm;
+    height: 140mm;
+    display: flex;
+    flex-direction: column;
+}
+
+body.imprimindo-fila .fila-item-print .cracha {
+    width: 102mm;
+    height: 70mm;
+    min-width: 100mm;
+    min-height: 70mm;
+    box-sizing: border-box;
+    transform: none;
+    box-shadow: none;
+    border: 1px dashed #bbb;
+    display: flex;
+    flex-direction: column;
+}
+
+body.imprimindo-fila .fila-item-print .verso {
+    transform: rotate(180deg);
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body:not(.imprimindo-fila) .painel,
+    body:not(.imprimindo-fila) .barra-enquadramento,
+    body:not(.imprimindo-fila) .acoes-rapidas {
+        display: none !important;
+    }
+
+    body:not(.imprimindo-fila) {
+        background: none;
+        display: block;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 0;
+    }
+
+    body:not(.imprimindo-fila) .visualizacao {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        padding: 2mm;
+        background: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body:not(.imprimindo-fila) .cracha-wrapper {
+        transform: scale(1);
+        margin: 0;
+    }
+
+    body:not(.imprimindo-fila) .cracha {
+        box-shadow: none;
+        border: 1px dashed #bbb;
+        page-break-inside: avoid;
+    }
+}
+
+.conjunto-cracha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.cracha-wrapper {
+    transform: scale(1.12);
+    transform-origin: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 16px 0;
+}
+
+/* Verso visível na tela e na impressão (rotacionado 180° para dobra) */
+.cracha.verso {
+    width: 100mm;
+    height: 70mm;
+    background-color: #ffffff;
+    overflow: hidden;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.cracha.verso .verso-imagem {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.verso-padrao {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.verso-corpo {
+    padding: 5mm 6mm;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5mm;
+    color: #334155;
+    font-size: 6.5pt;
+    line-height: 1.35;
+}
+
+.verso-corpo strong {
+    color: var(--cor-primaria);
+    font-size: 8.5pt;
+    letter-spacing: 0.4px;
+}
+
+.verso-rodape {
+    height: 3mm;
+    background: var(--cor-primaria);
+}
