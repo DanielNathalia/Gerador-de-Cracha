@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="web/assets/apex_badge_banner.svg" alt="Badge Studio Icon" width="64">
+  <img src="web/assets/apex_badge_banner.svg.svg" alt="Badge Studio Icon" width=100%>
   <h1>Badge Studio</h1>
   <p><i>Local desktop application for creating, customizing, and printing ID badges.</i></p>
   <img src="https://img.shields.io/badge/Go-1.21%2B-1D6FA5?style=for-the-badge&logo=go&logoColor=EBF3FA&labelColor=0F2B46" alt="Go 1.21 or higher">
