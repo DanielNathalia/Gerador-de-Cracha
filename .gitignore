@@ -1,8 +1,17 @@
 # Binários e builds
+build/
+dist/
+release/
+*.pkg
+*.pyz
+*.toc
 *.exe
 *.dll
 *.so
 *.dylib
+*.app/
+*.test
+*.out
 gerador-crachas
 gerador-crachas.exe
 

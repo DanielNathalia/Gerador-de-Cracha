@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Apex Horizon - Estúdio de Crachás">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091A2B" />
+      <stop offset="55%" stop-color="#0F2B46" />
+      <stop offset="100%" stop-color="#1D6FA5" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBF3FA" />
+      <stop offset="100%" stop-color="#C9DFEE" />
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58B2E8" />
+      <stop offset="100%" stop-color="#EBF3FA" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#EBF3FA" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#040D16" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  
+  <rect width="1200" height="300" rx="20" fill="url(#bgGrad)" />
+  <rect width="1200" height="300" rx="20" fill="url(#grid)" />
+
+  
+  <circle cx="1060" cy="48" r="130" fill="#58B2E8" fill-opacity="0.10" />
+  <circle cx="965" cy="275" r="170" fill="#06121E" fill-opacity="0.28" />
+
+  
+  <g transform="translate(925, 42)" filter="url(#shadow)">
+    
+    <path d="M 92 -42 L 92 26" stroke="#58B2E8" stroke-width="10" stroke-linecap="round" />
+    <rect x="74" y="18" width="36" height="18" rx="5" fill="#C9DFEE" />
+    
+    <rect x="0" y="30" width="184" height="196" rx="18" fill="url(#cardGrad)" />
+    <rect x="0" y="30" width="184" height="44" rx="18" fill="#1D6FA5" />
+    <rect x="0" y="54" width="184" height="20" fill="#1D6FA5" />
+    
+    <rect x="72" y="44" width="40" height="10" rx="5" fill="#0F2B46" />
+    
+    <circle cx="52" cy="116" r="24" fill="#0F2B46" fill-opacity="0.85" />
+    <path d="M 24 152 C 24 137, 80 137, 80 152 Z" fill="#0F2B46" fill-opacity="0.85" />
+    <rect x="94" y="100" width="66" height="10" rx="5" fill="#0F2B46" />
+    <rect x="94" y="120" width="48" height="8" rx="4" fill="#1D6FA5" />
+    <rect x="94" y="138" width="56" height="8" rx="4" fill="#5B86A3" />
+    
+    <g transform="translate(24, 178)" fill="#0F2B46">
+      <rect x="0" y="0" width="4" height="24" />
+      <rect x="8" y="0" width="2" height="24" />
+      <rect x="14" y="0" width="6" height="24" />
+      <rect x="24" y="0" width="3" height="24" />
+      <rect x="32" y="0" width="5" height="24" />
+      <rect x="42" y="0" width="2" height="24" />
+      <rect x="48" y="0" width="7" height="24" />
+      <rect x="60" y="0" width="3" height="24" />
+      <rect x="68" y="0" width="5" height="24" />
+      <rect x="78" y="0" width="2" height="24" />
+      <rect x="84" y="0" width="6" height="24" />
+      <rect x="94" y="0" width="4" height="24" />
+      <rect x="104" y="0" width="7" height="24" />
+      <rect x="116" y="0" width="3" height="24" />
+      <rect x="124" y="0" width="5" height="24" />
+      <rect x="132" y="0" width="4" height="24" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(64, 78)">
+    <rect x="0" y="0" width="265" height="32" rx="16" fill="#58B2E8" fill-opacity="0.18" stroke="#58B2E8" stroke-opacity="0.45" />
+    <text x="18" y="21" fill="#EBF3FA" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">
+      APEX HORIZON CORP. • DEMO
+    </text>
+
+    <text x="0" y="88" fill="#FFFFFF" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-0.8">
+      Estúdio de Crachás
+    </text>
+
+    <text x="0" y="132" fill="#C9DFEE" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="21" font-weight="400">
+      Aplicativo desktop local • CSV • Frente e verso • Impressão A4 / PDF
+    </text>
+
+    <rect x="0" y="160" width="380" height="4" rx="2" fill="url(#accentLine)" />
+
+    <text x="0" y="194" fill="#8CC9F0" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.6">
+      GO (WEBVIEW_GO)  •  SEM CONTA  •  100% LOCAL (127.0.0.1)
+    </text>
+  </g>
+</svg>

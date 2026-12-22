@@ -1,183 +1,409 @@
+<!doctype html>
+<html lang="pt-BR">
 
 <head>
-      <meta charset="utf-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Gerador de Crachá - White-Label</title>
-      <link href="../logo.png" rel="shortcut icon" type="image/x-icon" />
-      <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fb">
+  <title>Gerador de Crachás</title>
+  <link rel="icon" href="assets/favicon.jpeg"  type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<aside class="painel">
-      <h2>Gerador de Crachá</h2>
+  <header class="topbar">
+  <a class="brand" href="#inicio" aria-label="Estúdio de Crachás, início">
+    <span class="brand-mark" aria-hidden="true">
+      <img src="assets/favicon.jpeg" alt="" width="36" height="36" />
+    </span>
+    <span class="brand-copy">
+      <strong>Gerador de Crachás</strong>
+      <small>Criação e impressão</small>
+    </span>
+  </a>
+  <div class="topbar-right">
+    <span class="local-pill">
+      <button class="button button-primary button-top" id="btnPrintTop" type="button">
+        <span aria-hidden="true">↗</span> Imprimir / PDF
+      </button>
+    </span>
+  </div>
+</header>
 
-      <!-- DADOS DO COLABORADOR -->
-      <div class="grupo-input">
-            <label for="inputFoto">Foto do Colaborador (3x4)</label>
-            <button class="btn btn-upload" id="btnCarregarFoto" type="button">Carregar Foto</button>
-            <input accept="image/*" id="inputFoto" style="display: none;" type="file" />
+  <main class="app-layout" id="inicio">
+    <aside class="panel panel-left">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ÁREA DE TRABALHO</p>
+          <h1>Novo crachá</h1>
+        </div>
+
+        <span class="step-count">01</span>
+      </div>
+      <div class="mode-tabs" role="tablist" aria-label="Forma de adicionar colaboradores">
+        <button class="mode-tab is-active" id="tabManual" role="tab" aria-selected="true" aria-controls="manualPanel"
+          type="button">Individual</button>
+        <button class="mode-tab" id="tabCsv" role="tab" aria-selected="false" aria-controls="csvPanel"
+          type="button">Importar CSV</button>
       </div>
 
-      <div class="grupo-input">
-            <label for="nome">Nome Completo</label>
-            <input id="nome" placeholder="Ex: João da Silva" type="text" value="NOME DO COLABORADOR" />
+      <section class="entry-panel" id="manualPanel" role="tabpanel" aria-labelledby="tabManual">
+        <div class="section-title">
+          <div>
+            <h2>Dados do crachá</h2>
+            <p>Preencha os dados desta pessoa.</p>
+          </div>
+        </div>
+
+        <label class="upload-zone" for="inputFoto">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span class="upload-copy">
+            <strong id="photoLabel">Adicionar foto</strong>
+            <small>JPG ou PNG · opcional</small></span>
+          <img id="photoThumb" alt="Prévia da foto selecionada" hidden>
+          <input id="inputFoto" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+
+        <div class="form-grid">
+          <label class="field field-wide">
+            <span>Nome completo <b>*</b></span>
+            <input id="nome" type="text" maxlength="70" placeholder="Ex.: Ana Souza" autocomplete="off">
+          </label>
+
+          <label class="field field-wide"><span>Cargo / função</span><input id="funcao" type="text" maxlength="48"
+              placeholder="Ex.: Analista de RH" autocomplete="off"></label>
+
+          <label class="field"><span>Matrícula</span><input id="matricula" type="text" maxlength="24"
+              placeholder="Opcional" autocomplete="off"></label>
+
+          <label class="field"><span>Departamento</span><input id="setor" type="text" maxlength="32"
+              placeholder="Ex.: Pessoas" autocomplete="off"></label>
+
+          <label class="field field-wide"><span>Unidade / local</span><input id="unidade" type="text" maxlength="36"
+              placeholder="Ex.: Unidade Centro" autocomplete="off"></label>
+
+          <div id="customInputFields" class="custom-input-fields"></div>
+
+        </div>
+        <div class="form-actions"><button class="button button-primary button-full" id="btnAddQueue"
+            type="button">Adicionar à fila <span aria-hidden="true">＋</span></button><button
+            class="button button-quiet button-full" id="btnClearForm" type="button">Limpar dados</button></div>
+        <p class="privacy-note"><span aria-hidden="true">◉</span> Os dados de pessoas não são salvos. A fila dura apenas
+          enquanto o app estiver aberto.</p>
+      </section>
+
+      <section class="entry-panel csv-panel" id="csvPanel" role="tabpanel" aria-labelledby="tabCsv" hidden>
+        <div class="section-title">
+          <div>
+            <h2>Importar uma lista</h2>
+            <p>Carregue um CSV para montar vários crachás.</p>
+          </div>
+        </div>
+        <label class="csv-drop" for="csvFile"><span class="csv-file-icon" aria-hidden="true">CSV</span><strong>Escolher
+            arquivo CSV</strong><small>Separado por vírgula ou ponto e vírgula</small><input id="csvFile" type="file"
+            accept=".csv,text/csv" hidden></label>
+        <div class="csv-help"><strong>Não tem um arquivo pronto?</strong>
+          <p>Use uma linha de cabeçalho, por exemplo: <code>nome,cargo,matricula,departamento,unidade</code></p><button
+            class="text-button" id="btnSampleCsv" type="button">Baixar exemplo CSV</button>
+        </div>
+        <div id="csvMapping" class="csv-mapping" hidden>
+          <div class="mapping-heading">
+            <div>
+              <h3>Associe as colunas</h3>
+              <p id="csvSummary"></p>
+            </div><button class="icon-button" id="btnCloseCsv" type="button" aria-label="Remover arquivo">×</button>
+          </div>
+          <div id="mappingControls" class="mapping-controls"></div>
+          <div class="csv-preview-wrap">
+            <table class="csv-preview">
+              <thead id="csvPreviewHead"></thead>
+              <tbody id="csvPreviewBody"></tbody>
+            </table>
+          </div>
+          <p class="csv-warning" id="csvWarning" hidden></p><button class="button button-primary button-full"
+            id="btnQueueCsv" type="button">Adicionar linhas válidas à fila</button>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">◉</span> O arquivo é lido localmente e não é enviado para
+          nenhum servidor.</p>
+      </section>
+
+      <section class="queue-section" aria-labelledby="queueTitle">
+        <div class="queue-heading">
+          <div>
+            <h2 id="queueTitle">Fila de impressão</h2><span class="queue-count" id="queueCount">0</span>
+          </div><button class="text-button" id="btnClearQueue" type="button" disabled>Limpar</button>
+        </div>
+        <div class="queue-empty" id="queueEmpty"><span class="empty-icon" aria-hidden="true">▤</span>
+          <p>Os crachás adicionados aparecem aqui.</p>
+        </div>
+        <ul class="queue-list" id="queueList" aria-live="polite"></ul>
+        <div class="queue-footer"><span id="queuePaperCount">0 folhas A4 estimadas</span><button
+            class="button button-print" id="btnPrintQueue" type="button" disabled>Imprimir fila <span
+              aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="preview-workspace" aria-label="Prévia do crachá">
+      <div class="workspace-heading">
+        <div>
+          <p class="eyebrow">PRÉ-VISUALIZAÇÃO</p>
+          <h2>Confira antes de imprimir</h2>
+        </div>
+        <div class="preview-tools">
+          <div class="face-switch" role="tablist" aria-label="Lado do crachá"><button id="showFront"
+              class="face-tab is-active" role="tab" aria-selected="true" type="button">Frente</button><button
+              id="showBack" class="face-tab" role="tab" aria-selected="false" type="button">Verso</button></div>
+          <div class="zoom-control"><button id="zoomOut" type="button" aria-label="Diminuir zoom">−</button><span
+              id="zoomLabel">100%</span><button id="zoomIn" type="button" aria-label="Aumentar zoom">＋</button></div>
+        </div>
+      </div>
+      <div class="canvas-area" id="canvasArea">
+        <div class="canvas-grid" aria-hidden="true"></div>
+        <div class="canvas-caption"><span class="canvas-live"><span class="status-dot"></span> Atualização ao
+            vivo</span><span id="sizeCaption">Tamanho cartão · 210 × 297 mm</span></div>
+        <div class="badge-stage" id="badgeStage" data-orientation="horizontal" data-style="classic">
+          <div class="badge-pair" id="badgePair">
+            <article class="badge-face badge-front" id="badgeFront" aria-label="Frente do crachá">
+              <div class="badge-accent"></div>
+              <div class="badge-front-layout">
+                <div class="photo-frame" id="photoFrame"><img id="vFoto" alt="Foto do colaborador" hidden><span
+                    id="photoPlaceholder" class="photo-placeholder"><span aria-hidden="true">＋</span>Foto</span></div>
+                <div class="badge-info">
+                  <div class="badge-brand"><img id="vLogo" alt="Logo" hidden><span id="vCompany" hidden></span></div>
+                  <div class="badge-identity">
+                    <h3 id="vNome">Nome completo</h3>
+                    <p id="vFuncao" class="badge-role">Cargo / função</p>
+                  </div>
+                  <div class="badge-details" id="badgeDetails">
+                    <div class="badge-detail" data-detail="matricula"><span>MATRÍCULA</span><strong
+                        id="vMatricula">—</strong></div>
+                    <div class="badge-detail" data-detail="setor"><span>DEPARTAMENTO</span><strong
+                        id="vSetor">—</strong></div>
+                    <div class="badge-detail detail-wide" data-detail="unidade"><span>UNIDADE</span><strong
+                        id="vUnidade">—</strong></div>
+                    <div id="customBadgeFields" class="custom-field-preview">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="badge-bottom">
+              </div>
+            </article>
+            <article class="badge-face badge-back" id="badgeBack" aria-label="Verso do crachá">
+              <img id="vBackImage" class="back-image" alt="Imagem de fundo do verso" hidden>
+
+              <div class="back-content" id="backContent">
+                <span class="back-brand" id="vBackCompany" hidden></span>
+                <div class="back-mark" aria-hidden="true"><span></span><span></span>
+                </div>
+                <h3 id="vBackTitle">Este crachá é pessoal</h3>
+                <p id="vBackText">Se encontrado, por favor devolva à recepção.</p><span class="back-contact"
+                  id="vBackContact" hidden></span>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="canvas-footer"><span><kbd>Frente</kbd> e <kbd>verso</kbd> são personalizados
+            separadamente</span><span>Prévia ilustrativa · impressão em escala real</span></div>
+      </div>
+    </section>
+
+    <aside class="panel panel-right" aria-label="Personalização do crachá">
+      <div class="right-heading">
+        <div>
+          <p class="eyebrow">PERSONALIZAÇÃO</p>
+          <h2>Seu modelo</h2>
+        </div>
+        <button class="text-button" id="btnResetDesign" type="button">Restaurar</button>
       </div>
 
-      <div class="grupo-input">
-            <label for="funcao">Função / Cargo</label>
-            <input id="funcao" placeholder="Ex: Analista de Sistemas" type="text" value="FUNÇÃO / CARGO" />
+      <div class="settings-tabs" role="tablist" aria-label="Opções de personalização">
+        <button class="settings-tab is-active" id="designTab" role="tab" aria-selected="true"
+          aria-controls="designSettings" type="button">Design</button>
+        <button class="settings-tab" id="fieldsTab" role="tab" aria-selected="false" aria-controls="fieldSettings"
+          type="button">Campos</button>
+        <button class="settings-tab" id="backTab" role="tab" aria-selected="false" aria-controls="backSettings"
+          type="button">Verso</button>
       </div>
 
-      <div class="grupo-input">
-            <label for="unidade">Unidade</label>
-            <input id="unidade" placeholder="Ex: Catalão - GO" type="text" value="Catalão - GO" />
-      </div>
+      <section class="settings-content" id="designSettings" role="tabpanel" aria-labelledby="designTab">
+        <div class="setting-block">
+          <h3>Estilo base</h3>
+          <div class="style-options" role="radiogroup" aria-label="Estilo visual">
+            <button class="style-option is-selected" data-style="classic" type="button" aria-pressed="true">
+              <span class="style-swatch swatch-classic"><i></i></span>
+              <strong>Clássico</strong>
+            </button>
 
-      <div class="grupo-input">
-            <label for="setor">Setor</label>
-            <input id="setor" placeholder="Ex: Operações" type="text" value="Operações" />
-      </div>
+            <button class="style-option" data-style="minimal" type="button" aria-pressed="false">
+              <span class="style-swatch swatch-minimal"><i></i></span><strong>Minimal</strong>
+            </button>
 
-      <!-- CERTIFICAÇÕES -->
-      <div class="grupo-input">
-            <label>Certificações de Segurança</label>
-            <label class="checkbox-linha">
-                  <input id="check_cipa" type="checkbox" /> Ativar CIPA
+            <button class="style-option" data-style="bold" type="button" aria-pressed="false">
+              <span class="style-swatch swatch-bold"><i></i></span><strong>Faixa</strong>
+            </button>
+          </div>
+        </div>
+
+        <label class="field"><span>Orientação</span><select id="orientation">
+            <option value="horizontal">Horizontal</option>
+            <option value="vertical">Vertical</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Nome da empresa <small>opcional</small></span><input id="companyName" type="text" maxlength="36"
+            placeholder="Ex.: Minha empresa"></label>
+        <div class="setting-block">
+          <h3>Identidade visual</h3><label class="field"><span>Logo <small>opcional</small></span>
+            <div class="upload-inline"><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"><button
+                class="text-button" id="removeLogo" type="button" hidden>Remover</button></div>
+          </label>
+
+          <div class="color-grid"><label class="color-field">
+              <span>Cor principal</span>
+              <span class="color-input"><input id="primaryColor" type="color" value="#315efb"><output for="primaryColor"
+                  id="primaryHex">#315EFB</output></span></label><label class="color-field">
+              <span>Cor de apoio</span><span class="color-input"><input id="accentColor" type="color" value="#14b8a6">
+                <output for="accentColor" id="accentHex">#14B8A6</output>
+              </span>
             </label>
-            <input id="data_cipa" style="display: none; margin-bottom: 10px;" title="Validade CIPA" type="date" />
+          </div>
+        </div>
+        <label class="field">
+          <span>Tipografia</span><select id="fontFamily">
+            <option value="Inter">Inter / sistema</option>
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Trebuchet MS">Trebuchet</option>
+          </select>
+        </label>
+        <div class="saved-design">
+          <div>
+            <strong>Salvar este visual</strong>
+            <small>Guarda apenas cores, logo e layout neste dispositivo.</small>
+          </div>
+          <button class="button button-secondary" id="btnSaveDesign" type="button">Salvar modelo</button>
+        </div>
+        <label class="field saved-select-label">
+          <span>Modelos salvos neste dispositivo</span><select id="savedDesigns">
+            <option value="">Nenhum modelo salvo</option>
+          </select>
+        </label>
+      </section>
 
-            <label class="checkbox-linha">
-                  <input id="check_brigada" type="checkbox" /> Ativar Brigada de Incêndio
-            </label>
-            <input id="data_brigada" style="display: none;" title="Validade Brigada" type="date" />
+
+      <section class="settings-content" id="fieldSettings" role="tabpanel" aria-labelledby="fieldsTab" hidden>
+        <div class="section-title setting-section-title">
+          <div>
+            <h3>Campos visíveis</h3>
+            <p>Escolha o que aparece no crachá.</p>
+          </div>
+        </div>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <span><strong>Matrícula</strong><small>Código interno</small></span>
+            <input type="checkbox" id="toggleMatricula" checked><i></i>
+          </label>
+          <label class="toggle-row">
+            <span><strong>Departamento</strong>
+              <small>Área ou equipe</small></span>
+            <input type="checkbox" id="toggleSetor" checked><i></i></label>
+          <label class="toggle-row"><span><strong>Unidade</strong>
+              <small>Local de trabalho</small>
+            </span>
+            <input type="checkbox" id="toggleUnidade" checked><i></i></label>
+          <label class="toggle-row"><span><strong>Foto</strong><small>Imagem do colaborador</small>
+            </span>
+            <input type="checkbox" id="toggleFoto" checked><i></i>
+          </label>
+        </div>
+
+        <div class="custom-fields-section">
+          <div class="custom-fields-heading">
+            <h3>Campos extras</h3>
+            <button class="text-button" id="btnAddCustomField" type="button">＋ Adicionar</button>
+          </div>
+          <div id="customFieldsEditor" class="custom-fields-editor"></div>
+          <p class="field-hint">Inclua até 2 campos próprios, como registro profissional ou ramal.</p>
+        </div>
+        <div class="hint-card"><span class="hint-icon" aria-hidden="true">i</span>
+          <p>Nome e cargo são os campos centrais. Os demais podem ser ocultados quando não forem necessários.</p>
+        </div>
+      </section>
+
+      <section class="settings-content" id="backSettings" role="tabpanel" aria-labelledby="backTab" hidden>
+        <div class="section-title setting-section-title">
+          <div>
+            <h3>Verso do crachá</h3>
+            <p>Use o padrão sugerido ou sua própria arte.</p>
+          </div>
+        </div>
+
+        <div class="back-choice">
+          <label class="radio-card">
+            <input type="radio" name="backMode" value="standard" checked>
+            <span><strong>Texto personalizado</strong>
+              <small>Edite mensagem e contato.</small></span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="backMode" value="image">
+            <span><strong>Minha imagem</strong><small>Use uma arte pronta como fundo.</small>
+            </span>
+          </label>
+          
+        </div>
+
+        <div id="backTextOptions" class="back-options"><label class="field">
+            <span>Título</span>
+            <input id="backTitle" type="text" maxlength="38" value="Este crachá é pessoal">
+          </label><label class="field"><span>Mensagem</span>
+            <textarea id="backText" rows="3"
+              maxlength="140">Se encontrado, por favor devolva à recepção.</textarea></label><label class="field">
+            <span>Contato / instrução <small>opcional</small></span>
+            <input id="backContact" type="text" maxlength="48" placeholder="Ex.: recepcao@empresa.com">
+          </label>
+        </div>
+
+        <div id="backImageOptions" class="back-options" hidden><label class="field"><input id="backFile" type="file"
+              accept="image/png,image/jpeg,image/webp"></label><button class="text-button" id="removeBackImage"
+            type="button" hidden>Remover imagem</button>
+          <p class="field-hint">A imagem preencherá o verso. Use uma arte na proporção do crachá para evitar cortes.</p>
+        </div>
+
+        <div id="backSampleOptions" class="back-options" hidden>
+
+        </div>
+        <label class="field back-color-field">
+          <span>Fundo do verso</span>
+          <span class="color-input">
+            <input id="backColor" type="color" value="#f2f5fa">
+            <output for="backColor" id="backHex">#F2F5FA</output>
+          </span>
+        </label>
+      </section>
+      <footer class="panel-right-footer"><span class="saved-state"><span class="status-dot"></span> <span
+            id="saveStatus">Developed by Nathalia Daniel</span></span><span>GitHub: DanielNathalia</span></footer>
+    </aside>
+  </main>
+  <dialog id="saveDesignDialog" class="save-dialog">
+    <form id="saveDesignForm" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <h2>Salvar modelo visual</h2>
+          <p>Guarda somente o visual. Dados de funcionários ficam de fora.</p>
+        </div><button class="icon-button" id="closeSaveDialog" type="button" aria-label="Fechar">×</button>
       </div>
-
-      <!-- PERSONALIZAÇÃO WHITE-LABEL -->
-      <details class="secao-whitelabel">
-            <summary>Personalização White-Label</summary>
-            <div class="conteudo-whitelabel">
-                  <div class="grupo-input">
-                        <label for="wl_empresa">Nome da Empresa</label>
-                        <input id="wl_empresa" placeholder="Ex: Grupo Horizonte" type="text" value="Grupo Horizonte" />
-                  </div>
-
-                  <div class="grupo-input">
-                        <label for="wl_cor">Cor Principal</label>
-                        <div class="cor-linha">
-                              <input id="wl_cor" type="color" value="#1e3a8a" />
-                              <span id="wl_cor_hex">#1E3A8A</span>
-                        </div>
-                  </div>
-
-                  <div class="grupo-input">
-                        <label for="wl_logo">Logo da Empresa (Frente)</label>
-                        <div class="linha-botoes-mini">
-                              <button class="btn btn-mini" id="btnUploadLogo" type="button">Enviar Logo</button>
-                              <button class="btn btn-mini secundario" id="btnResetLogo" type="button">Padrão</button>
-                        </div>
-                        <input accept="image/*" id="wl_logo" style="display: none;" type="file" />
-                  </div>
-
-                  <div class="grupo-input">
-                        <label for="wl_verso">Imagem de Fundo do Verso</label>
-                        <div class="linha-botoes-mini">
-                              <button class="btn btn-mini" id="btnUploadVerso" type="button">Enviar Verso</button>
-                              <button class="btn btn-mini secundario" id="btnResetVerso" type="button">Limpar</button>
-                        </div>
-                        <input accept="image/*" id="wl_verso" style="display: none;" type="file" />
-                  </div>
-
-                  <button class="btn btn-reset-wl" id="btnResetWhiteLabel" type="button">Restaurar Padrão White-Label</button>
-            </div>
-      </details>
-
-      <!-- FILA DE IMPRESSÃO -->
-      <div class="fila-acoes">
-            <button class="btn btn-fila" id="btnAdicionarFila" type="button">Adicionar crachá à fila</button>
-            <button class="btn btn-fila" id="btnImprimirFila" type="button">Imprimir fila</button>
-            <button class="btn btn-fila secundario" id="btnLimparFila" type="button">Limpar fila</button>
-            <div class="fila-status" id="filaStatus">0 crachás na fila</div>
-            <div class="fila-lista" id="filaLista"></div>
+      <label class="field"><span>Nome do modelo</span><input id="presetName" type="text" maxlength="32" required
+          placeholder="Ex.: Modelo administrativo"></label>
+      <div class="dialog-actions"><button class="button button-quiet" id="cancelSaveDesign"
+          type="button">Cancelar</button><button class="button button-primary" type="submit">Salvar modelo</button>
       </div>
-
-      <div class="sidebar-footer">
-            <p class="dev-name">Developed by</p>
-            <p class="dev-rights">Nathalia Alves</p>
-            <p class="dev-rights">GitHub: DanielNathalia</p>
-      </div>
-</aside>
-
-<!-- ÁREA CENTRAL DE PREVIEW -->
-<!-- ÁREA CENTRAL DE PREVIEW -->
-<main class="visualizacao">
-      <div class="palco-preview">
-            <!-- CRACHÁ -->
-            <div class="cracha-wrapper">
-                  <div class="conjunto-cracha primeiro">
-                        <div class="cracha frente">
-                              <div class="topo-bar"></div>
-                              <div class="conteudo-frente">
-                                    <div class="coluna-foto">
-                                          <div class="foto-frame">
-                                                <img alt="Foto do colaborador" id="v_foto" src="" />
-                                          </div>
-                                    </div>
-                                    <div class="coluna-dados">
-                                          <div class="header-logo">
-                                                <img alt="Logo da empresa" id="v_logo" src="" />
-                                                <span class="logo-texto-fallback" id="v_logo_texto">GRUPO HORIZONTE</span>
-                                          </div>
-                                          <div class="nome-funcionario" id="v_nome">NOME DO COLABORADOR</div>
-                                          <div class="funcao-funcionario" id="v_funcao">FUNÇÃO / CARGO</div>
-                                          <div class="grid-dados">
-                                                <div class="campo-item">
-                                                      <span class="campo-label">Unidade</span>
-                                                      <span class="campo-valor" id="v_unidade">Matriz_SP</span>
-                                                </div>
-                                                <div class="campo-item">
-                                                      <span class="campo-label">Setor</span>
-                                                      <span class="campo-valor" id="v_setor">OPERAÇÕES</span>
-                                                </div>
-                                          </div>
-                                    </div>
-                              </div>
-
-                              <div class="area-badges">
-                                    <div class="badge-faixa badge-cipa" id="faixa_cipa">
-                                          <div class="badge-esq">
-                                                <span class="badge-icon">🛡️</span>
-                                                <span>CIPA - COMISSÃO INTERNA DE PREVENÇÃO A ACIDENTE E ASSÉDIO</span>
-                                          </div>
-                                          <span class="badge-validade">Válido até: <span id="v_val_cipa">DD/MM/AAAA</span></span>
-                                    </div>
-
-                                    <div class="badge-faixa badge-brigada" id="faixa_brigada">
-                                          <div class="badge-esq">
-                                                <span class="badge-icon">🧯</span>
-                                                <span>BRIGADA DE INCÊNDIO</span>
-                                          </div>
-                                          <span class="badge-validade">Válido até: <span id="v_val_brigada">DD/MM/AAAA</span></span>
-                                    </div>
-
-                                    <div class="rodape-bar" id="rodape_padrao"></div>
-                              </div>
-                        </div>
-
-                        <!-- VERSO DO CRACHÁ -->
-                        <div class="cracha verso" id="v_verso">
-                              <img
-                                      src="modelo-verso-cracha.jpeg"
-                                      alt="Verso do crachá"
-                                      id="v_verso_img"
-                                      class="verso-imagem"
-                              />
-                        </div>
-                  </div>
-            </div>
-      </div>
-</main>
-
-<!-- CONTÊINER DA FILA DE IMPRESSÃO -->
-<div class="fila-impressao" id="filaImpressao"></div>
-
-<script src="app.js"></script>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="print-area" id="printArea" aria-hidden="true"></div>
+  <script src="app.js"></script>
 </body>
+
+</html>

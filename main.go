@@ -44,8 +44,8 @@ func main() {
 	w := webview.New(false)
 	defer w.Destroy()
 
-	w.SetTitle("Gerador de Crachás")
-	w.SetSize(1200, 780, webview.HintNone)
+	w.SetTitle("Estúdio de Crachás")
+	w.SetSize(1440, 920, webview.HintNone)
 
 	// Ponte opcional para o frontend detectar que está rodando no executável Go
 	w.Bind("goAppInfo", func() map[string]string {
