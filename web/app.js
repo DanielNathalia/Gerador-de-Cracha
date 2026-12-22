@@ -216,7 +216,7 @@
     $('vBackImage').classList.toggle('is-sample', design.backMode === 'sample');
     $('backContent').hidden = imageMode;
     if (imageMode) $('vBackImage').src = design.backMode === 'sample' ? 'assets/examples/verso-grupo-horizonte.jpeg' : design.backImage;
-    $('sizeCaption').textContent = design.orientation === 'horizontal' ? 'Tamanho cartão · 86 × 54 mm' : 'Tamanho cartão · 54 × 86 mm';
+    $('sizeCaption').textContent = design.orientation === 'horizontal' ? 'Tamanho cartão · 54 × 86 mm' : 'Tamanho cartão · 86 × 54 mm';
   }
 
   function setActiveFace(face) {

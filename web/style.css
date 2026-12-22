@@ -2101,15 +2101,15 @@ textarea:focus-visible {
 
     .print-area {
         display: block !important;
-        width: 210mm;
+        width: 54mm;
         margin: 0;
         padding: 0;
         background: #fff
     }
 
     .print-sheet {
-        width: 210mm;
-        height: 297mm;
+        width: 54mm;
+        height: 86mm;
         page-break-after: always;
         break-after: page;
         display: grid;
