@@ -6,7 +6,6 @@
   <img src="https://img.shields.io/badge/Desktop-webview__go-1D6FA5?style=for-the-badge&labelColor=0F2B46" alt="Desktop application with webview_go">
   <img src="https://img.shields.io/badge/Data-Local-1D6FA5?style=for-the-badge&labelColor=0F2B46" alt="Local data">
   <br><br>
-  <a href="./README.md">🇧🇷 Ler em Português</a>
 </div>
 
 Badge Studio was designed to streamline daily badge creation and printing. It does not include user accounts, team management, or a centralized employee directory.
